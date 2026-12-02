@@ -300,8 +300,7 @@
         <button class="filter-btn active" data-filter="all" aria-pressed="true">Semua</button>
         <button class="filter-btn" data-filter="matchday" aria-pressed="false">Matchday</button>
         <button class="filter-btn" data-filter="teamwear" aria-pressed="false">Teamwear</button>
-        <button class="filter-btn" data-filter="daily" aria-pressed="false">Daily wear</button>
-        <span class="catalog-note">Katalog contoh · harga dapat disesuaikan</span>
+        <span class="catalog-note">Galeri inspirasi jersey custom</span>
       </div>
       <div class="product-grid" id="productGrid" aria-live="polite"></div>
     </section>
@@ -427,10 +426,11 @@
 
   <script>
     const products = [
-      { id: "core-black", name: "Core Black Jersey", category: "matchday", categoryLabel: "Matchday", price: 249000, badge: "Signature", detail: "Hitam klasik · relaxed fit", image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=82" },
-      { id: "signal-green", name: "Signal Jersey", category: "matchday", categoryLabel: "Matchday", price: 259000, badge: "New form", detail: "Aksen lime · lightweight", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=82" },
-      { id: "away-white", name: "Away Form Jersey", category: "teamwear", categoryLabel: "Teamwear", price: 249000, badge: "Team pick", detail: "Putih clean · custom nama", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=82" },
-      { id: "club-edition", name: "Club Edition", category: "daily", categoryLabel: "Daily wear", price: 229000, badge: "Everyday", detail: "Sport inspired · easy fit", image: "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=900&q=82" }
+      { id: "design-01", code: "01", name: "Biru Kilat", category: "matchday", price: null, badge: "Konsep", detail: "Biru royal · sapuan putih", image: "design-01.webp" },
+      { id: "design-02", code: "02", name: "Biru Langit", category: "teamwear", price: null, badge: "Konsep", detail: "Biru muda · strip putih", image: "design-02.webp" },
+      { id: "design-03", code: "03", name: "Hitam Emas", category: "matchday", price: null, badge: "Konsep", detail: "Hitam · aksen emas", image: "design-03.webp" },
+      { id: "design-04", code: "04", name: "Merah Putih", category: "matchday", price: null, badge: "Konsep", detail: "Putih · panel merah", image: "design-04.webp" },
+      { id: "design-05", code: "05", name: "Hijau Ombak", category: "teamwear", price: null, badge: "Konsep", detail: "Putih · gelombang hijau", image: "design-05.webp" }
     ];
     const cart = [];
     const formatRupiah = value => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
@@ -448,21 +448,21 @@
 
     function renderProducts() {
       const visible = products.filter(product => currentFilter === "all" || product.category === currentFilter);
-      productGrid.innerHTML = visible.map((product, index) =>
+      productGrid.innerHTML = visible.map(product =>
         '<article class="product-card">' +
           '<div class="product-photo">' +
-            '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy">' +
+            '<img src="' + product.image + '" alt="Mockup tampak depan ' + product.name + '" loading="lazy">' +
             '<span class="product-badge">' + product.badge + '</span>' +
-            '<span class="product-number">GEN / 0' + (index + 1) + '</span>' +
+            '<span class="product-number">GEN / ' + product.code + '</span>' +
           '</div>' +
           '<div class="product-info">' +
-            '<div class="product-title-row"><h3 class="product-title">' + product.name + '</h3><p class="product-price">' + formatRupiah(product.price) + '</p></div>' +
+            '<div class="product-title-row"><h3 class="product-title">' + product.name + '</h3>' + (product.price === null ? '' : '<p class="product-price">' + formatRupiah(product.price) + '</p>') + '</div>' +
             '<p class="product-meta">' + product.detail + '</p>' +
-            '<div class="product-buy">' +
+            (product.price === null ? '<a class="btn" href="#custom">Konsultasi desain ↗</a>' : '<div class="product-buy">' +
               '<label class="sr-only" for="size-' + product.id + '">Pilih ukuran ' + product.name + '</label>' +
               '<select class="size-select" id="size-' + product.id + '">' + sizes.map(size => '<option value="' + size + '">' + size + '</option>').join("") + '</select>' +
               '<button class="add-btn" data-add="' + product.id + '">Tambah <span aria-hidden="true">+</span></button>' +
-            '</div>' +
+            '</div>') +
           '</div>' +
         '</article>'
       ).join("");
