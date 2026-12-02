@@ -326,7 +326,7 @@
         <div class="custom-form-wrap">
           <p class="section-tag">02 / Made for your crew</p>
           <h2 id="customTitle">Your team.<br>Your jersey.</h2>
-          <p>Punya ide untuk tim, komunitas, band, atau circle kamu? Isi brief singkat ini, lalu salin untuk dikirim ke admin.</p>
+          <p>Punya ide untuk tim, komunitas, band, atau circle kamu? Isi brief singkat ini untuk konsultasi jersey custom dengan admin GENENVY lewat WhatsApp.</p>
           <form id="customForm">
             <div class="form-grid">
               <div class="field">
@@ -360,8 +360,8 @@
                 <textarea id="designNotes" name="designNotes" placeholder="Ceritakan warna, nama, nomor, atau referensi desain yang kamu punya."></textarea>
               </div>
             </div>
-            <button class="btn form-submit" type="submit">Salin brief custom <span aria-hidden="true">↗</span></button>
-            <p class="form-hint">Brief disalin ke clipboard. Kirimkan ke admin melalui kanal kontak GENENVY yang kamu gunakan.</p>
+            <button class="btn form-submit" type="submit" aria-describedby="customBriefHint">Kirim brief via WhatsApp <span aria-hidden="true">↗</span></button>
+            <p class="form-hint" id="customBriefHint">Isi form akan muncul sebagai draf di WhatsApp. Cek dulu, lalu tekan Kirim di sana.</p>
           </form>
         </div>
       </div>
@@ -571,12 +571,15 @@
     document.getElementById("customForm").addEventListener("submit", event => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
-      const note = "Halo GENENVY, saya mau konsultasi jersey custom.\\nNama: " + form.get("customerName") +
-        "\\nTim/komunitas: " + form.get("teamName") +
-        "\\nJenis: " + form.get("jerseyType") +
-        "\\nJumlah: " + form.get("quantity") +
-        "\\nIde desain: " + (form.get("designNotes") || "-");
-      copyText(note, "Brief custom disalin. Tinggal kirim ke admin.");
+      const note = [
+        "Halo GENENVY, saya mau konsultasi jersey custom.",
+        "Nama: " + form.get("customerName").trim(),
+        "Tim/komunitas: " + form.get("teamName").trim(),
+        "Jenis: " + form.get("jerseyType"),
+        "Jumlah: " + form.get("quantity"),
+        "Ide desain: " + (form.get("designNotes").trim() || "-")
+      ].join("\n");
+      window.location.assign("https://wa.me/6281919209782?text=" + encodeURIComponent(note));
     });
     document.getElementById("menuButton").addEventListener("click", event => {
       const button = event.currentTarget;
