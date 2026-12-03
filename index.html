@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d9ff52'/%3E%3Cpath d='M28 12H17a8 8 0 1 0 0 16h8v-8h-7' fill='none' stroke='%23171815' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="genenvy-favicon.png">
   <style>
     :root {
       --ink: #171815;
@@ -38,6 +38,7 @@
     .header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid rgba(23,24,21,.1); background: rgba(241,240,233,.93); backdrop-filter: blur(16px); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .brand-logo { width: clamp(144px, 24vw, 220px); height: auto; }
     .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--lime); font: 700 22px var(--display); }
     .brand-word { font: 700 18px var(--display); letter-spacing: -.055em; }
     .brand-word small { display: block; margin-top: -2px; font: 9px var(--mono); letter-spacing: .16em; }
@@ -244,8 +245,7 @@
   <header class="header">
     <nav class="nav wrap" aria-label="Navigasi utama">
       <a class="brand" href="#home" aria-label="GENENVY beranda">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span class="brand-word">GENENVY<small>SPORT CULTURE</small></span>
+        <img class="brand-logo" src="genenvy-logo.png" width="3341" height="323" alt="">
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#collection">Koleksi</a>
